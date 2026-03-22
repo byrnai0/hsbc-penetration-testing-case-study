@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bank Login</title>
+</head>
+<body>
+    <h2>Secure Bank Login</h2>
+    <form onsubmit="return login()">
+        Username: <input type="text" id="user"><br><br>
+        Password: <input type="password" id="pass"><br><br>
+        <input type="submit" value="Login">
+    </form>
+
+    <p id="result"></p>
+
+    <script>
+        function login() {
+            let u = document.getElementById("user").value;
+            let p = document.getElementById("pass").value;
+
+            if (u === "admin" && p === "admin123") {
+                document.getElementById("result").innerText = "Login Successful";
+            } else if (u.includes("' OR '1'='1")) {
+                document.getElementById("result").innerText = "Login Bypassed!";
+            } else {
+                document.getElementById("result").innerText = "Invalid Credentials";
+            }
+            return false;
+        }
+    </script>
+</body>
+</html>
